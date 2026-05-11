@@ -118,4 +118,5 @@ class TestBooksCollector:
         for book in books:
             collector.add_new_book(book[0])
             collector.add_book_in_favorites(book[0])
+            assert book[0] in collector.favorites
         assert len(collector.get_list_of_favorites_books()) == 5
