@@ -99,11 +99,12 @@ class TestBooksCollector:
         assert book in collector.favorites
 
 
-    def test_delete_book_from_favorites_book_name_incorrect(self, collector):
+    def test_delete_book_from_favorites_book_correct_name(self, collector):
         book = 'Кошмар на улице вязов'
         collector.add_new_book(book)
         collector.add_book_in_favorites(book)
-        assert collector.delete_book_from_favorites('Кошмар на улице язов') is None
+        collector.delete_book_from_favorites(book)
+        assert book not in collector.favorites
 
 
     def test_get_list_of_favorites_books_five_values(self, collector):
