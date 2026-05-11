@@ -77,12 +77,15 @@ class TestBooksCollector:
         collector.add_new_book(book2)
         assert len(collector.get_books_genre()) == 2
 
-
-    def test_get_books_for_children_age_rating_more_18(self, collector):
-        book = 'Кошмар на улице вязов'
+    @pytest.mark.parametrize('book,genre', [
+        ['Star Wars', 'Фантастика'],
+        ['Король Лев', 'Мультфильмы'],
+        ['Час пик', 'Комедии']
+    ])
+    def test_get_books_for_children_age_rating_less_18(self, collector, book, genre):
         collector.add_new_book(book)
-        collector.set_book_genre(book, 'Ужасы')
-        assert len(collector.get_books_for_children()) == 0
+        collector.set_book_genre(book, genre)
+        assert len(collector.get_books_for_children()) == 1
 
 
     @pytest.mark.parametrize('book', ['Star Wars', 'Оно'])
