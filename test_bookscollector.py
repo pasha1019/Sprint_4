@@ -60,18 +60,13 @@ class TestBooksCollector:
         book = 'Stars Wars'
         assert collector.get_book_genre(book) is None
 
-
-    @pytest.mark.parametrize('book,genre', [
-        ['Star Wars', 'Фантастика'],
-        ['Оно', 'Ужасы'],
-        ['True Detective', 'Детективы'],
-        ['Король Лев', 'Мультфильмы'],
-        ['Час пик', 'Комедии']
-    ])
-    def test_get_books_with_specific_genre_correct_value(self, collector, book, genre):
-        collector.add_new_book(book)
-        collector.set_book_genre(book, genre)
-        assert collector.get_books_with_specific_genre(genre) == [book]
+    def test_get_books_with_specific_genre_correct_value(self, collector):
+        book1 = ['Star Wars', 'Фантастика']
+        book2 = ['Король Лев', 'Мультфильмы']
+        for book in (book1, book2): # add 2 books
+            collector.add_new_book(str(book[0]))
+            collector.set_book_genre(str(book[0]), str(book[1]))
+        assert collector.get_books_with_specific_genre(book1[1]) == [book1[0]]
 
 
     def test_get_books_genre_len_list_correct_add(self, collector):
